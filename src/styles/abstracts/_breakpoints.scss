@@ -1,0 +1,17 @@
+@use 'sass:map';
+
+$breakpoints: (
+  'sm': 40rem,    // 640px
+  'md': 48rem,    // 768px
+  'lg': 64rem,    // 1024px
+  'xl': 80rem,    // 1280px
+  '2xl': 90rem,   // 1440px
+);
+
+@function breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}.";
+  }
+
+  @return map.get($breakpoints, $name);
+}

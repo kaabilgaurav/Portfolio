@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+.container {
+  @include container;
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.text-muted {
+  color: $color-text-muted;
+}
+
+.font-mono {
+  font-family: $font-family-mono;
+}

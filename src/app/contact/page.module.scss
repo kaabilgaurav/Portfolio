@@ -1,0 +1,63 @@
+@use 'abstracts' as *;
+
+.page {
+  padding-top: clamp(7.5rem, 12vw, 10rem);
+  padding-bottom: clamp($space-16, 8vw, $space-28);
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: $space-12;
+
+  @include respond-above('lg') {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: $space-16;
+    align-items: start;
+  }
+}
+
+.info {
+  display: grid;
+  gap: $space-8;
+}
+
+.channels {
+  display: grid;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  padding-block: $space-5;
+  border-bottom: 1px solid $color-border-subtle;
+  transition: color $duration-fast $ease-out;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-accent-hover;
+  }
+}
+
+.channelMeta {
+  display: grid;
+  gap: $space-1;
+}
+
+.channelLabel {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.channelValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  word-break: break-word;
+}

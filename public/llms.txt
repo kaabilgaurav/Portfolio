@@ -1,0 +1,36 @@
+# Gaurav Chaudhary — Developer Portfolio
+
+> Factual overview for search crawlers and automated agents.
+
+## Identity
+
+- Name: Gaurav Chaudhary
+- Role: Software Developer Intern / Computer Science Undergraduate
+- Location: Indore, India
+- Email: tech.gauravchaudhary@gmail.com
+- GitHub: https://github.com/kaabilgaurav
+- LinkedIn: https://www.linkedin.com/in/gauravchaudhary10/
+
+## Summary
+
+Computer Science undergraduate at IPS Academy, Indore (2023–2027) and Software Developer Intern at ITSoftLab Consultancy Services Pvt. Ltd. (June 2026 – Present), contributing to backend development of an ongoing ERP project with Java, Spring Boot, PostgreSQL, and REST APIs.
+
+## Featured Projects
+
+- **Dealer Management System (DMS)** (`/projects/dealer-management-system`): Java, Spring Boot, PostgreSQL, REST APIs, role-based access control covering dealer management, inventory, orders, deliveries, sales, finance, and credit operations. Frontend hosted on Vercel; backend hosted on Render.
+- **Supply Chain Logistics Management Platform** (`/projects/supply-chain-logistics-platform`): Python, Django, PostgreSQL, REST APIs covering inventory, warehouse, order management, shipment scheduling, and order-to-delivery workflows.
+
+## Public GitHub Repositories
+
+- Money Laundering Pattern Detection Dashboard: https://github.com/kaabilgaurav/Money-Laundering-Pattern
+- Chat Application (Java TCP/IP Sockets): https://github.com/kaabilgaurav/Chat-Application
+- Expense Tracker (Java File I/O): https://github.com/kaabilgaurav/ExpenseTracker
+- Recipe Book (HTML/CSS/JS): https://github.com/kaabilgaurav/Recipe-Book
+
+## Core Technical Skills
+
+- Languages: Java, SQL
+- Backend & Frameworks: Spring Boot, Django, REST APIs
+- Databases: PostgreSQL, MySQL
+- Tools: Git, GitHub, Postman
+- Concepts: Object-Oriented Programming, Backend Development, API Integration, Debugging

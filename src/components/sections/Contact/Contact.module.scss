@@ -1,0 +1,149 @@
+@use 'abstracts' as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp($space-24, 12vw, $space-32);
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: $z-background;
+  background: radial-gradient(
+    58% 60% at 50% 100%,
+    rgb(33 79 224 / 24%) 0%,
+    rgb(4 5 7 / 0%) 72%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: $space-10;
+}
+
+.header {
+  display: grid;
+  gap: $space-5;
+  max-width: 54rem;
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-accent;
+}
+
+.heading {
+  font-size: $font-size-4xl;
+  letter-spacing: $letter-spacing-tighter;
+  line-height: $line-height-none;
+  color: $color-text-primary;
+}
+
+.accentWord {
+  font-family: $font-family-display;
+  font-style: italic;
+  font-weight: $font-weight-regular;
+  color: #dbe6ff;
+}
+
+.subtitle {
+  max-width: 38rem;
+  font-size: clamp($font-size-base, 1.4vw, $font-size-lg);
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-4;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 2.875rem;
+  padding: $space-3 $space-5;
+  border-radius: $radius-pill;
+  border: 1px solid $color-border-medium;
+  background-color: rgb(15 19 27 / 78%);
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  transition:
+    border-color $duration-fast $ease-out,
+    color $duration-fast $ease-out,
+    background-color $duration-fast $ease-out;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent-border;
+    color: $color-text-primary;
+    background-color: $color-bg-surface-hover;
+  }
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  padding-top: $space-8;
+  border-top: 1px solid $color-border-subtle;
+
+  @include respond-above('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-above('lg') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.channel {
+  display: grid;
+  gap: $space-2;
+  padding: $space-5;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border-subtle;
+  background-color: rgb(10 13 18 / 72%);
+  transition:
+    border-color $duration-fast $ease-out,
+    background-color $duration-fast $ease-out;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent-border;
+    background-color: $color-bg-surface;
+  }
+}
+
+.channelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: $color-text-muted;
+}
+
+.channelLabel {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.channelValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  word-break: break-word;
+}

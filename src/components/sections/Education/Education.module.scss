@@ -1,0 +1,150 @@
+@use 'abstracts' as *;
+
+.section {
+  padding-block: clamp($space-20, 10vw, $space-32);
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: $space-12;
+}
+
+.header {
+  display: grid;
+  gap: $space-4;
+  max-width: 44rem;
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-accent;
+}
+
+.heading {
+  font-size: $font-size-3xl;
+  color: $color-text-primary;
+}
+
+.columns {
+  display: grid;
+  gap: $space-12;
+
+  @include respond-above('lg') {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: $space-16;
+  }
+}
+
+.col {
+  display: grid;
+  gap: $space-6;
+  align-content: start;
+}
+
+.colTitle {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.eduList {
+  border-top: 1px solid $color-border-subtle;
+}
+
+.eduItem {
+  display: grid;
+  gap: $space-2;
+  padding-block: $space-6;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.eduTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.institution {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.period {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.degree {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.score {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: #9dc0ff;
+}
+
+.certGrid {
+  display: grid;
+  gap: $space-3;
+}
+
+.certItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-4 $space-5;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border-subtle;
+  background-color: $color-bg-elevated;
+  transition: border-color $duration-fast $ease-out;
+
+  @include respond-above('sm') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &:hover {
+    border-color: $color-border-medium;
+  }
+}
+
+.certTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.certMeta {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.certIssuer {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.certTag {
+  padding: 0.2rem $space-2;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-subtle;
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  color: $color-text-muted;
+}

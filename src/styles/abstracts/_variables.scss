@@ -1,0 +1,120 @@
+// -----------------------------------------------------------------------------
+// Design System Tokens — Gaurav Chaudhary Portfolio
+// Visual direction: Obsidian dark ground, crisp editorial neutrals,
+// electric blue accent (inspired by Razorpay AI Builders + editorial storytelling)
+// -----------------------------------------------------------------------------
+
+// Colors — raw SCSS palette tokens
+$color-bg-primary: #040507;
+$color-bg-elevated: #0a0d12;
+$color-bg-surface: #0f131b;
+$color-bg-surface-hover: #141923;
+$color-bg-overlay: rgb(4 5 7 / 78%);
+
+$color-text-primary: #f3f4f6;
+$color-text-secondary: #b0b8c5; // > 9.5:1 contrast on #040507
+$color-text-muted: #8a95a8; // > 6.2:1 contrast on #040507
+
+$color-border-subtle: rgb(226 234 248 / 10%);
+$color-border-medium: rgb(226 234 248 / 16%);
+$color-border-strong: rgb(226 234 248 / 26%);
+
+$color-accent: #4d7dff;
+$color-accent-hover: #82a7ff;
+$color-accent-deep: #1d4ed8;
+$color-accent-soft: rgb(77 125 255 / 12%);
+$color-accent-border: rgb(77 125 255 / 34%);
+$color-accent-glow: rgb(77 125 255 / 24%);
+
+$color-status-success: #3dd68c;
+$color-status-warning: #f0b44c;
+$color-status-error: #ff6b6b;
+
+// Typography
+$font-family-sans: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto,
+  sans-serif;
+$font-family-display: var(--font-display), Georgia, 'Times New Roman', serif;
+$font-family-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+  Consolas, monospace;
+
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-2xl: clamp(1.5rem, 2.2vw, 2.125rem);
+$font-size-3xl: clamp(2.1rem, 4vw, 3.5rem);
+$font-size-4xl: clamp(2.5rem, 5.2vw, 4.5rem);
+$font-size-display: clamp(2.75rem, 7vw, 6.25rem);
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-none: 0.96;
+$line-height-tight: 1.04;
+$line-height-snug: 1.18;
+$line-height-normal: 1.55;
+$line-height-relaxed: 1.72;
+
+$letter-spacing-tighter: -0.045em;
+$letter-spacing-tight: -0.032em;
+$letter-spacing-snug: -0.018em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.1em;
+
+// Spacing scale (4px base grid)
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+$space-20: 5rem;
+$space-24: 6rem;
+$space-28: 7rem;
+$space-32: 8rem;
+
+// Layout
+$container-max-width: 82rem; // 1312px
+$container-gutter: clamp(1.25rem, 4vw, 3.5rem);
+$header-height: 4.5rem;
+
+// Radii
+$radius-none: 0;
+$radius-sm: 0.375rem;
+$radius-md: 0.625rem;
+$radius-lg: 1rem;
+$radius-xl: 1.375rem;
+$radius-2xl: 1.75rem;
+$radius-pill: 9999px;
+
+// Shadows (restrained depth for dark surfaces)
+$shadow-sm: 0 1px 2px rgb(0 0 0 / 45%);
+$shadow-md: 0 16px 40px -20px rgb(0 0 0 / 70%);
+$shadow-glow-accent: 0 0 0 1px $color-accent-border,
+  0 18px 48px -18px $color-accent-glow;
+
+// Z-index layers
+$z-background: -1;
+$z-base: 0;
+$z-content: 10;
+$z-header: 100;
+$z-overlay: 200;
+$z-modal: 300;
+$z-skip-link: 1000;
+
+// Motion durations & easing
+$duration-instant: 120ms;
+$duration-fast: 200ms;
+$duration-base: 380ms;
+$duration-slow: 680ms;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$ease-standard: cubic-bezier(0.4, 0, 0.2, 1);

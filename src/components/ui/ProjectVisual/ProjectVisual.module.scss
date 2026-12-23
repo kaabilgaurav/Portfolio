@@ -1,0 +1,183 @@
+@use 'abstracts' as *;
+
+.frame {
+  position: relative;
+  display: grid;
+  gap: $space-5;
+  padding: $space-5;
+  border-radius: $radius-xl;
+  border: 1px solid $color-border-medium;
+  background:
+    radial-gradient(
+      85% 65% at 100% 0%,
+      rgb(77 125 255 / 16%) 0%,
+      rgb(4 5 7 / 0%) 68%
+    ),
+    #070a10;
+  overflow: hidden;
+
+  @include respond-above('md') {
+    padding: $space-6;
+  }
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid $color-border-subtle;
+  font-family: $font-family-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.chromeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  color: $color-text-secondary;
+}
+
+.dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: $radius-pill;
+  background-color: $color-accent;
+  box-shadow: 0 0 10px $color-accent;
+}
+
+.dmsGrid {
+  display: grid;
+  gap: $space-3;
+}
+
+.layerBox {
+  display: grid;
+  gap: $space-2;
+  padding: $space-4;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-subtle;
+  background-color: rgb(15 19 27 / 80%);
+}
+
+.layerHighlight {
+  border-color: $color-accent-border;
+  background: linear-gradient(
+    90deg,
+    rgb(77 125 255 / 12%) 0%,
+    rgb(15 19 27 / 90%) 100%
+  );
+}
+
+.layerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.layerName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.layerTag {
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  color: #9dc0ff;
+}
+
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-2;
+  padding-top: $space-2;
+
+  @include respond-above('sm') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.modulePill {
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-subtle;
+  background-color: rgb(4 5 7 / 72%);
+  font-family: $font-family-mono;
+  font-size: 0.7rem;
+  color: $color-text-secondary;
+  text-align: center;
+}
+
+.connector {
+  display: flex;
+  justify-content: center;
+  color: $color-accent;
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  line-height: 1;
+}
+
+.pipeline {
+  display: grid;
+  gap: $space-3;
+
+  @include respond-above('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stage {
+  display: grid;
+  gap: $space-1;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-subtle;
+  background-color: rgb(15 19 27 / 78%);
+  transition: border-color $duration-fast $ease-out;
+
+  &:hover {
+    border-color: $color-accent-border;
+  }
+}
+
+.stageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.stageNum {
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  color: $color-accent;
+}
+
+.stageTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.stageDetail {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.pipelineFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-2;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border-subtle;
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  color: $color-text-muted;
+}

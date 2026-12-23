@@ -1,0 +1,40 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js build output
+/.next/
+/out/
+/build
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing & audits
+/coverage
+/playwright-report/
+/test-results/
+/.lighthouseci/
+
+# Environment variables (never commit real secrets)
+.env
+.env*.local
+!.env.example
+
+# Vercel
+.vercel
+
+# Logs & OS noise
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+*.pem

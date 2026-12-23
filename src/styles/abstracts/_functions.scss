@@ -1,0 +1,18 @@
+@use 'sass:math';
+
+/// Converts a pixel value into rem units using a 16px base.
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+/// Builds a fluid CSS clamp() value between min and max viewport widths.
+@function fluid($min-px, $max-px, $min-vw: 360, $max-vw: 1440) {
+  $slope: math.div($max-px - $min-px, $max-vw - $min-vw);
+  $intercept: $min-px - $slope * $min-vw;
+
+  @return clamp(
+    #{rem($min-px)},
+    #{rem($intercept)} + #{$slope * 100}vw,
+    #{rem($max-px)}
+  );
+}

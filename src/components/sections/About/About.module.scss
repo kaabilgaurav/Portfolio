@@ -1,0 +1,112 @@
+@use 'abstracts' as *;
+
+.section {
+  padding-block: clamp($space-20, 10vw, $space-32);
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: $space-12;
+
+  @include respond-above('lg') {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: $space-16;
+    align-items: start;
+  }
+}
+
+.lead {
+  display: grid;
+  gap: $space-5;
+
+  @include respond-above('lg') {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-accent;
+}
+
+.heading {
+  font-size: $font-size-3xl;
+  letter-spacing: $letter-spacing-tight;
+  line-height: $line-height-snug;
+  color: $color-text-primary;
+}
+
+.accentWord {
+  font-family: $font-family-display;
+  font-style: italic;
+  font-weight: $font-weight-regular;
+  color: #dbe6ff;
+}
+
+.meta {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.body {
+  display: grid;
+  gap: $space-10;
+}
+
+.paragraphs {
+  display: grid;
+  gap: $space-5;
+}
+
+.paragraph {
+  font-size: clamp($font-size-base, 1.35vw, $font-size-lg);
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
+}
+
+.pillars {
+  display: grid;
+  border-top: 1px solid $color-border-subtle;
+
+  @include respond-above('sm') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pillar {
+  display: grid;
+  gap: $space-2;
+  padding-block: $space-6;
+  border-bottom: 1px solid $color-border-subtle;
+
+  @include respond-above('sm') {
+    padding-inline-end: $space-5;
+  }
+}
+
+.pillarIndex {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-accent;
+}
+
+.pillarTitle {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.pillarCopy {
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+  color: $color-text-muted;
+}

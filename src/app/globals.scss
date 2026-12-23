@@ -1,0 +1,32 @@
+@use '../styles/abstracts' as *;
+@use '../styles/base/reset';
+@use '../styles/base/typography';
+@use '../styles/base/accessibility';
+@use '../styles/utilities/utilities';
+
+:root {
+  --bg-primary: #{$color-bg-primary};
+  --bg-elevated: #{$color-bg-elevated};
+  --bg-surface: #{$color-bg-surface};
+  --text-primary: #{$color-text-primary};
+  --text-secondary: #{$color-text-secondary};
+  --text-muted: #{$color-text-muted};
+  --border-subtle: #{$color-border-subtle};
+  --border-strong: #{$color-border-strong};
+  --accent: #{$color-accent};
+  --accent-hover: #{$color-accent-hover};
+  --accent-soft: #{$color-accent-soft};
+  --header-height: #{$header-height};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --ease-out: #{$ease-out};
+}
+
+html {
+  scroll-padding-top: calc(#{$header-height} + 1.5rem);
+}
+
+::selection {
+  background-color: $color-accent-soft;
+  color: $color-text-primary;
+}

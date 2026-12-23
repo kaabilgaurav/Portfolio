@@ -1,0 +1,47 @@
+@use 'abstracts' as *;
+
+.section {
+  padding-block: clamp($space-12, 8vw, $space-24);
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: $space-10;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-above('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  @include surface-border($radius-lg);
+
+  display: grid;
+  gap: $space-3;
+  padding: $space-6;
+  transition: border-color $duration-fast $ease-out;
+
+  &:hover {
+    border-color: $color-border-strong;
+  }
+}
+
+.cardTitle {
+  font-size: $font-size-xl;
+  letter-spacing: $letter-spacing-snug;
+  color: $color-text-primary;
+}
+
+.cardDescription {
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
+}

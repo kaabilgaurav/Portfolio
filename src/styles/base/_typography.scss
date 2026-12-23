@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  line-height: $line-height-tight;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: $font-size-display;
+}
+
+h2 {
+  font-size: $font-size-3xl;
+}
+
+h3 {
+  font-size: $font-size-2xl;
+  letter-spacing: $letter-spacing-snug;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre,
+kbd {
+  font-family: $font-family-mono;
+}
+
+.serif-accent {
+  font-family: $font-family-display;
+  font-style: italic;
+  font-weight: $font-weight-regular;
+  letter-spacing: -0.01em;
+}

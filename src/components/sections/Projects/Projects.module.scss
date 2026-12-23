@@ -1,0 +1,303 @@
+@use 'abstracts' as *;
+
+.section {
+  padding-block: clamp($space-20, 10vw, $space-32);
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: $space-16;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include respond-above('md') {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.header {
+  display: grid;
+  gap: $space-4;
+  max-width: 44rem;
+}
+
+.eyebrow {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-accent;
+}
+
+.heading {
+  font-size: $font-size-3xl;
+  color: $color-text-primary;
+}
+
+.accentWord {
+  font-family: $font-family-display;
+  font-style: italic;
+  font-weight: $font-weight-regular;
+  color: #dbe6ff;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  width: fit-content;
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-secondary;
+  border-bottom: 1px solid $color-border-medium;
+  padding-bottom: $space-1;
+  transition:
+    color $duration-fast $ease-out,
+    border-color $duration-fast $ease-out;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-text-primary;
+    border-color: $color-accent;
+  }
+}
+
+.featuredList {
+  display: grid;
+  gap: clamp($space-12, 6vw, $space-20);
+}
+
+.plate {
+  display: grid;
+  gap: $space-8;
+  padding-top: $space-8;
+  border-top: 1px solid $color-border-subtle;
+
+  @include respond-above('lg') {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: $space-12;
+    align-items: center;
+  }
+}
+
+.plateReversed {
+  @include respond-above('lg') {
+    grid-template-columns: 0.95fr 1.05fr;
+
+    .visualCol {
+      order: 2;
+    }
+
+    .copyCol {
+      order: 1;
+    }
+  }
+}
+
+.visualCol {
+  transition: transform $duration-base $ease-out;
+
+  .plate:hover & {
+    transform: translateY(-2px);
+  }
+}
+
+.copyCol {
+  display: grid;
+  gap: $space-5;
+}
+
+.metaTop {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.index {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  color: $color-accent;
+}
+
+.category {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.title {
+  font-size: clamp($font-size-2xl, 3vw, 2.5rem);
+  line-height: $line-height-snug;
+  color: $color-text-primary;
+
+  a {
+    transition: color $duration-fast $ease-out;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent-hover;
+    }
+  }
+}
+
+.summary {
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
+}
+
+.contribution {
+  padding-inline-start: $space-4;
+  border-inline-start: 2px solid $color-accent-border;
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  color: $color-text-muted;
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.stackChip {
+  padding: $space-1 $space-3;
+  border-radius: $radius-pill;
+  border: 1px solid $color-border-subtle;
+  background-color: $color-bg-elevated;
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.deploymentNote {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  width: fit-content;
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  transition:
+    color $duration-fast $ease-out,
+    gap $duration-fast $ease-out;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-accent-hover;
+    gap: $space-3;
+  }
+}
+
+.moreBlock {
+  display: grid;
+  gap: $space-6;
+  padding-top: $space-8;
+}
+
+.moreHeading {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.repoList {
+  border-top: 1px solid $color-border-subtle;
+}
+
+.repoRow {
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.repoLink {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: $space-4;
+  padding-block: $space-5;
+  transition:
+    background-color $duration-fast $ease-out,
+    padding-inline $duration-fast $ease-out;
+
+  @include respond-above('md') {
+    grid-template-columns: 3.5rem 1.4fr 1fr auto;
+    gap: $space-6;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgb(15 19 27 / 60%);
+    padding-inline: $space-3;
+  }
+}
+
+.repoIndex {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-accent;
+}
+
+.repoTitleGroup {
+  display: grid;
+  gap: $space-1;
+}
+
+.repoCategory {
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.repoTitle {
+  font-size: clamp($font-size-base, 1.8vw, $font-size-xl);
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.repoStack {
+  display: none;
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+
+  @include respond-above('md') {
+    display: block;
+  }
+}
+
+.repoArrow {
+  color: $color-text-muted;
+  transition:
+    color $duration-fast $ease-out,
+    transform $duration-fast $ease-out;
+
+  .repoLink:hover &,
+  .repoLink:focus-visible & {
+    color: $color-accent-hover;
+    transform: translate(2px, -2px);
+  }
+}
