@@ -5,7 +5,7 @@
   border-bottom: 1px solid $color-border-subtle;
   background: linear-gradient(
     180deg,
-    rgb(10 13 18 / 45%) 0%,
+    rgb(10 13 18 / 48%) 0%,
     rgb(4 5 7 / 0%) 100%
   );
 }
@@ -20,7 +20,7 @@
 .header {
   display: grid;
   gap: $space-4;
-  max-width: 44rem;
+  max-width: 48rem;
 }
 
 .eyebrow {
@@ -36,12 +36,23 @@
   color: $color-text-primary;
 }
 
+.accentWord {
+  font-family: $font-family-display;
+  font-style: italic;
+  font-weight: $font-weight-regular;
+  color: #dbe6ff;
+}
+
 .timeline {
   position: relative;
   display: grid;
   gap: $space-10;
-  padding-inline-start: $space-8;
+  padding-inline-start: $space-6;
   border-inline-start: 1px solid $color-border-medium;
+
+  @include respond-above('sm') {
+    padding-inline-start: $space-8;
+  }
 
   @include respond-above('md') {
     padding-inline-start: $space-12;
@@ -50,33 +61,54 @@
 
 .item {
   position: relative;
+  isolation: isolate;
   display: grid;
   gap: $space-6;
   padding: $space-6;
   border-radius: $radius-xl;
-  border: 1px solid $color-border-subtle;
+  border: 1px solid $color-border-medium;
   background: linear-gradient(
     180deg,
-    rgb(15 19 27 / 82%) 0%,
-    rgb(10 13 18 / 70%) 100%
+    rgb(15 19 27 / 86%) 0%,
+    rgb(9 12 18 / 80%) 100%
   );
+  box-shadow: $shadow-md;
+  overflow: hidden;
 
   @include respond-above('md') {
-    padding: $space-8 $space-10;
+    gap: $space-8;
+    padding: $space-10;
   }
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  z-index: $z-background;
+  background: radial-gradient(
+    55% 45% at 100% 0%,
+    rgb(77 125 255 / 14%) 0%,
+    rgb(4 5 7 / 0%) 72%
+  );
+  pointer-events: none;
 }
 
 .node {
   position: absolute;
-  top: 2rem;
-  inset-inline-start: calc(-1 * $space-8 - 0.375rem);
+  top: 2.25rem;
+  inset-inline-start: calc(-1 * $space-6 - 0.375rem);
   width: 0.75rem;
   height: 0.75rem;
   border-radius: $radius-pill;
   background-color: $color-accent;
   box-shadow: 0 0 0 5px $color-accent-soft, 0 0 18px $color-accent;
 
+  @include respond-above('sm') {
+    inset-inline-start: calc(-1 * $space-8 - 0.375rem);
+  }
+
   @include respond-above('md') {
+    top: 2.75rem;
     inset-inline-start: calc(-1 * $space-12 - 0.375rem);
   }
 }
@@ -84,7 +116,7 @@
 .topRow {
   display: flex;
   flex-direction: column;
-  gap: $space-3;
+  gap: $space-4;
 
   @include respond-above('md') {
     flex-direction: row;
@@ -98,68 +130,125 @@
   gap: $space-2;
 }
 
-.role {
-  font-size: clamp($font-size-xl, 2.4vw, $font-size-2xl);
-  color: $color-text-primary;
+.organization {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-accent-hover;
 }
 
-.organization {
-  font-size: $font-size-base;
-  color: $color-text-secondary;
+.role {
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-tight;
+  line-height: $line-height-snug;
+  color: $color-text-primary;
 }
 
 .periodBadge {
   display: inline-flex;
   align-items: center;
-  gap: $space-2;
   width: fit-content;
-  padding: $space-2 $space-3;
+  padding: $space-2 $space-4;
   border-radius: $radius-pill;
   border: 1px solid $color-accent-border;
   background-color: $color-accent-soft;
   font-family: $font-family-mono;
   font-size: $font-size-xs;
-  color: #cddcff;
+  color: #dbe6ff;
   white-space: nowrap;
 }
 
-.liveDot {
-  width: 0.45rem;
-  height: 0.45rem;
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: -$space-2;
+}
+
+.metaPill {
+  padding: $space-1 $space-3;
   border-radius: $radius-pill;
-  background-color: $color-status-success;
+  border: 1px solid $color-border-subtle;
+  background-color: rgb(4 5 7 / 58%);
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
 }
 
 .summary {
-  max-width: 48rem;
-  font-size: $font-size-base;
+  max-width: 52rem;
+  font-size: clamp($font-size-base, 1.3vw, $font-size-lg);
   line-height: $line-height-relaxed;
   color: $color-text-secondary;
+}
+
+.subLabel {
+  font-family: $font-family-mono;
+  font-size: 0.6875rem;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.domainBlock,
+.responsibilitiesBlock,
+.stackBlock {
+  display: grid;
+  gap: $space-4;
+  padding-top: $space-5;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.domainList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.domainChip {
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  border: 1px solid $color-accent-border;
+  background-color: rgb(77 125 255 / 8%);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: #d6e2ff;
 }
 
 .highlights {
   display: grid;
-  gap: $space-3;
-  padding-top: $space-4;
-  border-top: 1px solid $color-border-subtle;
+  gap: $space-4;
+
+  @include respond-above('lg') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $space-8;
+    row-gap: $space-5;
+  }
 }
 
 .highlight {
   display: grid;
-  grid-template-columns: 0.75rem 1fr;
+  grid-template-columns: 1.75rem 1fr;
   gap: $space-3;
   align-items: baseline;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid rgb(226 234 248 / 7%);
+}
+
+.highlightIndex {
+  font-family: $font-family-mono;
+  font-size: $font-size-xs;
+  color: $color-accent;
+}
+
+.highlightText {
   font-size: $font-size-sm;
   line-height: $line-height-relaxed;
   color: $color-text-secondary;
-}
-
-.bullet {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: $radius-pill;
-  background-color: $color-accent;
-  transform: translateY(-0.1rem);
 }
 
 .stackList {
@@ -171,9 +260,17 @@
 .stackTag {
   padding: $space-1 $space-3;
   border-radius: $radius-pill;
-  border: 1px solid $color-border-subtle;
-  background-color: rgb(4 5 7 / 55%);
+  border: 1px solid $color-border-medium;
+  background-color: rgb(4 5 7 / 72%);
   font-family: $font-family-mono;
   font-size: $font-size-xs;
-  color: $color-text-secondary;
+  color: $color-text-primary;
+  transition:
+    border-color $duration-fast $ease-out,
+    color $duration-fast $ease-out;
+
+  &:hover {
+    border-color: $color-accent-border;
+    color: #dbe6ff;
+  }
 }

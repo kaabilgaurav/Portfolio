@@ -8,7 +8,7 @@ import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Projects',
   description:
-    'Featured backend projects — Dealer Management System (Spring Boot, PostgreSQL) and Supply Chain Logistics Management Platform (Django, PostgreSQL) — plus verified GitHub repositories.',
+    'Featured backend projects — Dealer Management System (Spring Boot, PostgreSQL) and Supply Chain Logistics Management Platform (Django, PostgreSQL).',
   path: '/projects',
 });
 
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
           id="projects-page-heading"
           eyebrow="Selected Work"
           title="Projects built around real workflows."
-          description="Enterprise backend platforms, REST API integrations, and verified public repositories from GitHub."
+          description="Featured backend platforms and REST API workflow systems built with Spring Boot, Django, and PostgreSQL."
           level="h1"
         />
       </section>

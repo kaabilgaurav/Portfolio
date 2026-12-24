@@ -11,7 +11,7 @@ import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'About',
   description:
-    'Computer Science undergraduate and Software Developer Intern in Indore working with Java, Spring Boot, PostgreSQL, and REST APIs.',
+    'Computer Science undergraduate and Software Engineer (Full-time, June 2026 – December 2026) at IT SOFTLAB in Indore working with Java 21, Spring Boot, Spring Security, PostgreSQL, and REST APIs.',
   path: '/about',
 });
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
           id="about-page-heading"
           eyebrow="About Gaurav Chaudhary"
           title="Backend engineering rooted in clear fundamentals."
-          description="Software Developer Intern at ITSoftLab Consultancy Services Pvt. Ltd. and B.Tech Computer Science student at IPS Academy, Indore."
+          description="Software Engineer at IT SOFTLAB (Full-time, June 2026 – December 2026) and B.Tech Computer Science student at IPS Academy, Indore."
           level="h1"
         />
       </section>

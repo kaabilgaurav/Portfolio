@@ -6,9 +6,9 @@ export const siteConfig: SiteConfig = {
   role: 'Developer',
   tagline: 'Backend systems, REST APIs, and database-driven applications.',
   description:
-    'Computer Science undergraduate and Software Developer Intern building backend systems with Java, Spring Boot, REST APIs, and PostgreSQL.',
+    'Computer Science undergraduate and Software Engineer building multi-tenant backend systems with Java 21, Spring Boot, Spring Security, REST APIs, and PostgreSQL.',
   longBio: [
-    'I am a Computer Science undergraduate at IPS Academy, Indore (2023–2027) and a Software Developer Intern at ITSoftLab Consultancy Services Pvt. Ltd., working on enterprise ERP backend development with Java, Spring Boot, and PostgreSQL.',
+    'I am a Computer Science undergraduate at IPS Academy, Indore (2023–2027) with full-time experience as a Software Engineer at IT SOFTLAB (June 2026 – December 2026), working on multi-tenant ERP backend development with Java 21, Spring Boot, Spring Security, and PostgreSQL.',
     'My work focuses on translating real operational requirements into structured backend modules — designing REST APIs, implementing business logic, integrating relational databases, and debugging application workflows across API and data layers.',
     'Alongside Java and Spring Boot, I have built backend services with Python and Django, explored socket programming and real-time dashboards, and stay grounded in core fundamentals: object-oriented design, SQL, clean API contracts, and consistent version control with Git and GitHub.',
   ],
@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   email: 'tech.gauravchaudhary@gmail.com',
   phone: '+91 8770799665',
   location: 'Indore, India',
-  availabilityNote: 'Software Developer Intern · Indore, India',
+  availabilityNote: 'Software Engineer · Indore, India',
   twitterHandle: null,
   socialLinks: [
     {

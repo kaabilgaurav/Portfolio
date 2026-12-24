@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { Reveal } from '@/components/motion/Reveal';
 import { ProjectVisual } from '@/components/ui/ProjectVisual';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
-import { featuredProjects, repositoryProjects } from '@/data/projects';
-import { cn, safeExternalLinkProps } from '@/lib/utils';
+import { featuredProjects } from '@/data/projects';
+import { cn } from '@/lib/utils';
 import styles from './Projects.module.scss';
 
 export function Projects() {
@@ -78,37 +78,6 @@ export function Projects() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className={styles.moreBlock}>
-          <h3 className={styles.moreHeading}>More repositories on GitHub</h3>
-          <ul className={styles.repoList}>
-            {repositoryProjects.map((project) => {
-              const repoLink = project.links[0];
-              const href = repoLink?.href ?? `/projects/${project.slug}`;
-              const isExternal = Boolean(repoLink);
-
-              return (
-                <li key={project.slug} className={styles.repoRow}>
-                  <a
-                    href={href}
-                    className={styles.repoLink}
-                    {...safeExternalLinkProps(isExternal)}
-                  >
-                    <span className={styles.repoIndex}>{project.index}</span>
-                    <span className={styles.repoTitleGroup}>
-                      <span className={styles.repoCategory}>{project.category}</span>
-                      <span className={styles.repoTitle}>{project.title}</span>
-                    </span>
-                    <span className={styles.repoStack}>
-                      {project.stack.slice(0, 3).join(' · ')}
-                    </span>
-                    <ArrowUpRightIcon className={styles.repoArrow} width={18} height={18} />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
       </div>
     </section>
   );
