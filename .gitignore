@@ -38,3 +38,5 @@ yarn-error.log*
 .pnpm-debug.log*
 .DS_Store
 *.pem
+.env.example
+.env.example

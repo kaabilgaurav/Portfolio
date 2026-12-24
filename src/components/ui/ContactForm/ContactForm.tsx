@@ -8,6 +8,7 @@ import styles from './ContactForm.module.scss';
 interface FieldErrors {
   name?: string;
   email?: string;
+  subject?: string;
   message?: string;
 }
 
@@ -16,6 +17,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState(''); // honeypot
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -32,6 +34,9 @@ export function ContactForm() {
     }
     if (!EMAIL_PATTERN.test(email.trim())) {
       next.email = 'Please enter a valid email address.';
+    }
+    if (subject.trim().length < 3) {
+      next.subject = 'Please enter a subject (at least 3 characters).';
     }
     if (message.trim().length < 10) {
       next.message = 'Please enter a short message (at least 10 characters).';
@@ -55,7 +60,7 @@ export function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message, website }),
+        body: JSON.stringify({ name, email, subject, message, website }),
       });
 
       const payload = (await response.json()) as {
@@ -78,6 +83,7 @@ export function ContactForm() {
 
       setName('');
       setEmail('');
+      setSubject('');
       setMessage('');
       setFieldErrors({});
       setStatus({
@@ -152,6 +158,31 @@ export function ContactForm() {
         {fieldErrors.email ? (
           <p id="contact-email-error" className={styles.errorText} role="alert">
             {fieldErrors.email}
+          </p>
+        ) : null}
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="contact-subject" className={styles.label}>
+          Subject
+        </label>
+        <input
+          id="contact-subject"
+          name="subject"
+          type="text"
+          required
+          placeholder="Role inquiry, collaboration, or question"
+          className={styles.input}
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          aria-invalid={Boolean(fieldErrors.subject)}
+          aria-describedby={
+            fieldErrors.subject ? 'contact-subject-error' : undefined
+          }
+        />
+        {fieldErrors.subject ? (
+          <p id="contact-subject-error" className={styles.errorText} role="alert">
+            {fieldErrors.subject}
           </p>
         ) : null}
       </div>

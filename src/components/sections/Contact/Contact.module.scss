@@ -68,31 +68,6 @@
   gap: $space-4;
 }
 
-.copyButton {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-2;
-  min-height: 2.875rem;
-  padding: $space-3 $space-5;
-  border-radius: $radius-pill;
-  border: 1px solid $color-border-medium;
-  background-color: rgb(15 19 27 / 78%);
-  font-family: $font-family-mono;
-  font-size: $font-size-xs;
-  color: $color-text-secondary;
-  transition:
-    border-color $duration-fast $ease-out,
-    color $duration-fast $ease-out,
-    background-color $duration-fast $ease-out;
-
-  &:hover,
-  &:focus-visible {
-    border-color: $color-accent-border;
-    color: $color-text-primary;
-    background-color: $color-bg-surface-hover;
-  }
-}
-
 .channels {
   display: grid;
   grid-template-columns: 1fr;
@@ -105,7 +80,7 @@
   }
 
   @include respond-above('lg') {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

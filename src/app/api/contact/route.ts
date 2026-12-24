@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 interface ContactPayload {
   name?: unknown;
   email?: unknown;
+  subject?: unknown;
   message?: unknown;
   website?: unknown; // honeypot field
 }
@@ -10,6 +11,7 @@ interface ContactPayload {
 interface ValidatedContact {
   name: string;
   email: string;
+  subject: string;
   message: string;
 }
 
@@ -27,6 +29,8 @@ function validatePayload(raw: ContactPayload): {
 
   const name = typeof raw.name === 'string' ? sanitizeLine(raw.name, 100) : '';
   const email = typeof raw.email === 'string' ? sanitizeLine(raw.email, 160) : '';
+  const subject =
+    typeof raw.subject === 'string' ? sanitizeLine(raw.subject, 160) : '';
   const message =
     typeof raw.message === 'string'
       ? raw.message.replace(/\0/g, '').trim().slice(0, 2000)
@@ -38,6 +42,9 @@ function validatePayload(raw: ContactPayload): {
   if (!EMAIL_PATTERN.test(email)) {
     errors.email = 'Please enter a valid email address.';
   }
+  if (subject.length < 3) {
+    errors.subject = 'Please enter a subject (at least 3 characters).';
+  }
   if (message.length < 10) {
     errors.message = 'Please enter a short message (at least 10 characters).';
   }
@@ -46,7 +53,7 @@ function validatePayload(raw: ContactPayload): {
     return { errors };
   }
 
-  return { data: { name, email, message } };
+  return { data: { name, email, subject, message } };
 }
 
 export async function POST(request: Request) {
@@ -76,9 +83,10 @@ export async function POST(request: Request) {
 
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
   const recipient = process.env.CONTACT_RECIPIENT_EMAIL?.trim();
+  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim();
 
   // Honest guard: never fake a successful email delivery when credentials are not configured.
-  if (!resendApiKey || !recipient) {
+  if (!resendApiKey || !recipient || !fromEmail) {
     return NextResponse.json(
       {
         error:
@@ -97,17 +105,20 @@ export async function POST(request: Request) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Portfolio Contact <onboarding@resend.dev>',
+        from: fromEmail,
         to: [recipient],
         reply_to: data.email,
-        subject: `Portfolio inquiry from ${data.name}`,
-        text: `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,
+        subject: `[Portfolio] ${data.subject}`,
+        text: `Name: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.message}`,
       }),
     });
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: 'Unable to send your message right now. Please email directly.' },
+        {
+          error:
+            'Unable to send your message right now. Please email tech.gauravchaudhary@gmail.com directly.',
+        },
         { status: 502 },
       );
     }
@@ -115,7 +126,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ status: 'sent' }, { status: 200 });
   } catch {
     return NextResponse.json(
-      { error: 'Network error while sending message. Please email directly.' },
+      {
+        error:
+          'Network error while sending message. Please email tech.gauravchaudhary@gmail.com directly.',
+      },
       { status: 502 },
     );
   }
